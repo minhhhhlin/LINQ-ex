@@ -6,4 +6,9 @@
         public string Name { get; set; }
 
     }
+
+    public class CreateClassDto
+    {
+        public string Name { get; set; }
+    }
 }

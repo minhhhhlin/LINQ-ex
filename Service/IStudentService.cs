@@ -22,8 +22,9 @@ namespace DemoWebAPI_2.Service
         Task<List<StudentDto>> GetStudentsByNameOrClassName(string name, string classname);
         Task<List<StudentDto>> GetStudentsWithPagination(int page, int pagesize);
         Task<List<StudentDto>> GetStudent(string name, double gpa, int page, int pagesize);
-
-
-
+        Task<List<StudentDto>> GetTop1GpaInClass(int classId);
+        Task<StudentDto> GetStudentGpaHigherThanClassAverage();
+        Task<List<StudentDto>> GetTop2Student();
+        
     }
 }

@@ -13,5 +13,8 @@ namespace DemoWebAPI_2.Service
         Task<List<ClassDto>> GetAllClassAndNumber();
         Task<ClassDto> CheckClassTheMostStudents();
         Task<List<ClassDto>> GetClassAverageGPA();
+        Task<ClassDto> CheckClassAny();
+        Task AddClass(CreateClassDto dto);
+        
     }
 }

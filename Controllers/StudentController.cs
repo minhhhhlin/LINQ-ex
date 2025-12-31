@@ -125,5 +125,25 @@ namespace DemoWebAPI_2.Controllers
             return Ok();
         }
 
+        [HttpGet("top-student-in-class")]
+        public async Task<IActionResult> GetTopStudentInClass(int id)
+        {
+            var student = await _studentService.GetTop1GpaInClass(id);
+            return Ok(student);
+        }
+
+        [HttpGet("gpa-higher")]
+        public async Task<IActionResult> GetStudentGpaHigherThanClassAverage()
+        {
+            var student = await _studentService.GetStudentGpaHigherThanClassAverage();
+            return Ok(student);
+        }
+
+        [HttpGet("top2-students")]
+        public async Task<IActionResult> GetTop2Student()
+        {
+            var students = await _studentService.GetTop2Student();
+            return Ok(students);
+        }
     }
 }

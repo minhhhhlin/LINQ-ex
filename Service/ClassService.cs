@@ -1,5 +1,6 @@
 ﻿using DemoWebAPI_2.DATA;
 using DemoWebAPI_2.DTO;
+using DemoWebAPI_2.Entity;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,29 @@ namespace DemoWebAPI_2.Service
         public ClassService(SchoolDbContext context)
         {
             _context = context;
+        }
+
+        public async Task AddClass(CreateClassDto dto)
+        {
+            var classes = new Class
+            {
+                 Name = dto.Name
+            };
+            _context.Classes.Add(classes);
+            await  _context.SaveChangesAsync();
+        }
+
+        public Task<ClassDto> CheckClassAny()
+        {
+            var classes = _context.Classes
+                .Where(c => !c.Students.Any())
+                .Select(c => new ClassDto
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .FirstOrDefaultAsync();
+            return classes;
         }
 
         public Task<ClassDto> CheckClassTheMostStudents()

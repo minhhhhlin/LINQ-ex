@@ -1,4 +1,5 @@
-﻿using DemoWebAPI_2.Service;
+﻿using DemoWebAPI_2.DTO;
+using DemoWebAPI_2.Service;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -55,6 +56,20 @@ namespace DemoWebAPI_2.Controllers
         {
             var classes = await _classService.GetClassAverageGPA();
             return Ok(classes);
+        }
+
+        [HttpGet("any-students")]
+        public async Task<IActionResult> CheckClassAny()
+        {
+            var classEntity = await _classService.CheckClassAny();
+            return Ok(classEntity);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddClass([FromBody] CreateClassDto dto)
+        {
+            await _classService.AddClass(dto);
+            return CreatedAtAction(nameof(GetById), new { id = dto.Name }, dto);
         }
 
     }

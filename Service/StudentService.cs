@@ -140,6 +140,23 @@ namespace DemoWebAPI_2.Service
             return student;
         }
 
+        public async Task<StudentDto> GetStudentGpaHigherThanClassAverage()
+        {
+            var averGpa = await _context.Students.AverageAsync(s => s.GPA);
+            var student = await _context.Students
+                .Include(s => s.Class)
+                .Where(s => s.GPA > averGpa)
+                .Select(s => new StudentDto
+                {
+                    Id = s.Id,
+                    FullName = s.FullName,
+                    Age = s.Age,
+                    GPA = s.GPA,
+                    ClassName = s.Class.Name
+                }).FirstOrDefaultAsync();
+            return student; 
+        }
+
         public Task<List<StudentDto>> GetStudentOrderByDescending()
         {
             var students = _context.Students
@@ -239,6 +256,41 @@ namespace DemoWebAPI_2.Service
             return students;
         }
 
+        public Task<List<StudentDto>> GetTop1GpaInClass(int classId)
+        {
+            var students = _context.Students
+                .Include(s => s.Class)
+                .Where(s => s.ClassId == classId)
+                .OrderByDescending(s => s.GPA)
+                .Take(1)
+                .Select(s => new StudentDto
+                {
+                    Id = s.Id,
+                    FullName = s.FullName,
+                    Age = s.Age,
+                    GPA = s.GPA,
+                    ClassName = s.Class.Name
+                }).ToListAsync();
+            return students;    
+        }
+
+        public Task<List<StudentDto>> GetTop2Student()
+        {
+            var students = _context.Students
+                .Include(s => s.Class)
+                .OrderByDescending(s => s.GPA)
+                .Take(2)
+                .Select(s => new StudentDto
+                {
+                    Id = s.Id,
+                    FullName = s.FullName,
+                    Age = s.Age,
+                    GPA = s.GPA,
+                    ClassName = s.Class.Name
+                }).ToListAsync();
+            return students;
+        }
+
         public Task<List<StudentDto>> GetTop3Students()
         {
             var students = _context.Students
@@ -255,9 +307,9 @@ namespace DemoWebAPI_2.Service
                 }).ToListAsync();
             return students;
         }
-
-
-
+        
+        
+        
         public async Task UpdateStudent(int id, StudentCreateDto dto)
         {
             var student = await _context.Students.FindAsync(id);
